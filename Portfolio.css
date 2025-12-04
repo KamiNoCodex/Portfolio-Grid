@@ -1,0 +1,60 @@
+/* Basic Reset and Setup */
+body {
+    font-family: sans-serif;
+    background-color: #f0f2f5; 
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 900px; /* Max width of the overall grid */
+    width: 100%;
+}
+
+/* --- CSS Grid Layout --- */
+.portfolio-grid {
+    display: grid;
+    /* Defines 3 equal columns (1fr is 1 fraction of the available space) */
+    grid-template-columns: repeat(3, 1fr);
+    /* Defines 2 rows with automatic height */
+    grid-template-rows: auto auto; 
+    gap: 20px; /* Space between grid items */
+}
+
+.grid-item {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    /* Ensure the item has a definite size for the image to fill */
+    overflow: hidden; 
+    display: flex;
+}
+
+/* This is the key rule for the 2-row span! */
+.large-item {
+    /* Spans across 2 rows */
+    grid-row: span 2; 
+}
+
+.grid-img {
+    width: 100%;
+    height: 100%;
+    /* Ensures the image covers the entire area without distortion */
+    object-fit: cover; 
+    display: block;
+}
+
+/* --- Responsiveness for Smaller Screens (like mobile) --- */
+@media (max-width: 768px) {
+    .portfolio-grid {
+        /* On smaller screens, stack all items in a single column */
+        grid-template-columns: 1fr; 
+    }
+    
+    .large-item {
+        /* Remove the row span so it stacks correctly on mobile */
+        grid-row: auto; 
+    }
+}
